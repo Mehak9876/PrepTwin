@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrepTwin</title>
+<style>
+:root{--bg:#fff6ec;--ink:#2b2440;--mute:#6a6280;--line:#e4d8ea;--acc:#6b3fa0;--on:#fff;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+.wrap{max-width:640px;margin:auto;padding:24px 20px 60px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;margin:24px 0 8px;line-height:1.25}
+header{display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);font:1.4rem Georgia,serif;padding-bottom:8px}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px;border-bottom:1px solid var(--line);padding:8px 0}
+nav button,.link{background:none;border:0;color:var(--mute);padding:4px 0;width:auto;margin:0;font:inherit;cursor:pointer}
+nav button.on{color:var(--ink);border-bottom:2px solid var(--acc)}
+label{display:block;margin:14px 0 4px}
+input,select{width:100%;padding:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;border-radius:3px}
+input[type=radio]{width:auto;margin-right:8px}
+button.main{margin-top:16px;padding:10px 22px;background:var(--acc);color:var(--on);border:0;border-radius:3px;font:inherit;cursor:pointer}
+button.main:disabled{opacity:.45}
+p.note,small{color:var(--mute)}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--line);padding:8px 8px 8px 0;vertical-align:top}
+a{color:var(--acc)}.pre{white-space:pre-wrap}fieldset{border:0;border-bottom:1px solid var(--line);padding:12px 0;margin:0}
+section,#app nav{background:#fff}
+#app section{border:1px solid var(--line);border-radius:14px;padding:4px 22px 26px;margin-top:14px}
+#app nav{border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin-top:14px}
+#login{background:none}.hero{background:var(--acc);color:#fff;border-radius:18px;padding:8px 24px 18px;margin-top:20px}
+.hero li{margin:4px 0}#f1,#otp{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 24px 24px;margin-top:16px}
+#f1 button.main{width:100%;background:#d9542b}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer}
+pre{background:#f4eefa;padding:12px;border-radius:8px;overflow:auto;font-size:14px}textarea{width:100%;min-height:110px;font:14px monospace;padding:8px}
+:root{--bg:#12132a;--ink:#eef0ff;--mute:#b1b4d6;--line:#44477a;--acc:#a9abff;--on:#12132a}
+body{background:#12132a;color:#eef0ff}
+section,#app nav,#f1,#otp{background:#1d1f3d}
+#login{background:none}
+.hero{background:#3d3fc4}
+#f1 button.main{background:#a9abff;color:#12132a}
+pre{background:#12132a}
+:root{color-scheme:dark}
+select option{background:#1d1f3d;color:#eef0ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span>PrepTwin</span><button class="link" id="out" hidden>Sign out</button></header>
+
+<section id="login">
+<div class="hero"><h1>Your placement prep, in one place</h1><ul><li>Resume feedback</li><li>A weekly study plan</li><li>Quiz and interview practice</li></ul></div>
+<form id="f1"><label for="email">Your email</label><input id="email" type="email" required><button class="main">Send code</button></form>
+</section>
+
+<section id="otp" hidden>
+<h2>Check your email</h2><p id="sent"></p>
+<form id="f2"><label for="code">Code</label><input id="code" inputmode="numeric" maxlength="8" required><button class="main">Verify</button></form>
+<p><button class="link" id="resend">Send again</button> &nbsp; <button class="link" id="back">Change email</button></p>
+</section>
+
+<div id="app" hidden>
+<nav id="nav"></nav>
+
+<section id="profile">
+<h2>Your details</h2>
+<form id="f3">
+<label for="name">Name</label><input id="name" required>
+<label for="college">College</label><input id="college" required>
+<label for="branch">Branch</label><input id="branch" required>
+<label for="year">Year</label><select id="year"><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option></select>
+<label for="role">Role you want</label><input id="role" placeholder="Software developer intern">
+<button class="main">Save</button>
+</form>
+</section>
+
+<section id="report">
+<h2>Resume report</h2>
+<label for="cv">Your resume (PDF, under 4 MB)</label><input id="cv" type="file" accept="application/pdf">
+<p class="note"><small>Before uploading, remove your phone number and address. Google may read uploaded files.</small></p>
+<button class="main" id="go">Check resume</button>
+<div id="result" role="status"></div>
+</section>
+
+<section id="check">
+<h2>Where are you now?</h2>
+<form id="f4"><div id="skills"></div><label for="hours">Hours you can study each day</label><select id="hours"><option>1</option><option selected>2</option><option>3</option><option>4</option></select><button class="main">Make my time table</button></form>
+</section>
+
+<section id="plan"><h2>Your week</h2><div id="week"></div></section>
+
+<section id="quiz"><h2>Quick quiz</h2><form id="f5"><div id="qs"></div><button class="main">Submit</button></form><p id="score" role="status"></p></section>
+
+<section id="videos"><h2>Interview practice</h2><p class="note">Answer aloud first, then open the question to check yourself.</p><div id="vids"></div></section>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SUPABASE_URL="https://kjnxyzvenpwgdvqvivmb.supabase.co";
+const SUPABASE_KEY="sb_publishable_BzJJyLaDxJ2M4vaauUZPjg_NSFPIAXu";
+
+const $=id=>document.getElementById(id);
+const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent&&parent.append(e);return e};
+const PAGES={report:"Resume",check:"Skill check",plan:"Time table",quiz:"Quiz",videos:"Interview",profile:"Profile"};
+const TOPICS=["Programming basics","Arrays and strings","Data structures","OOP","DBMS and SQL","Projects"];
+let db,user,email="";
+const save=(k,v)=>{try{localStorage.setItem("st_"+user.id+k,JSON.stringify(v))}catch(e){}};
+const load=k=>{try{return JSON.parse(localStorage.getItem("st_"+user.id+k))}catch(e){return null}};
+
+function screen(id){["login","otp","app"].forEach(s=>$(s).hidden=s!==id);$("out").hidden=id!=="app"}
+function page(p){Object.keys(PAGES).forEach(k=>{$(k).hidden=k!==p;$("n_"+k).className=k===p?"on":""});scrollTo(0,0)}
+for(const k in PAGES){const b=el("button",PAGES[k],$("nav"));b.id="n_"+k;b.onclick=()=>page(k)}
+
+async function send(){
+  const {error}=await db.auth.signInWithOtp({email});
+  if(error)return alert(error.message);
+  $("sent").textContent="We sent a code to "+email+".";$("code").value="";screen("otp");
+}
+$("f1").onsubmit=e=>{e.preventDefault();email=$("email").value.trim();send()};
+$("resend").onclick=send;
+$("back").onclick=()=>screen("login");
+$("f2").onsubmit=async e=>{e.preventDefault();
+  const {data,error}=await db.auth.verifyOtp({email,token:$("code").value.trim(),type:"email"});
+  if(error)return alert(error.message);start(data.user)};
+
+async function start(u){
+  user=u;
+  const {data,error}=await db.from("profiles").select("*").eq("id",u.id).maybeSingle();
+  if(error)return alert(error.message);
+  screen("app");
+  if(data){["name","college","branch","year","role"].forEach(k=>$(k).value=data[k]||"")}
+  showReport(load("report"));showPlan(load("plan"));
+  page(data?"report":"profile");
+}
+$("f3").onsubmit=async e=>{e.preventDefault();const p={id:user.id};
+  ["name","college","branch","year","role"].forEach(k=>p[k]=$(k).value.trim());
+  const {error}=await db.from("profiles").upsert(p);
+  if(error)return alert(error.message);page("report")};
+$("out").onclick=async()=>{await db.auth.signOut();try{Object.keys(localStorage).filter(k=>k.startsWith("st_")).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
+
+function showReport(text){
+  const box=$("result");box.textContent="";if(!text)return;
+  text.replace(/[*#]/g,"").split("\n").forEach(line=>{
+    const t=line.trim();if(!t)return;
+    const head=/^(score|strengths|what to change|skill gaps|preparation plan|types of companies)/i.test(t);
+    el(head?"h3":"div",t,box).className="pre";
+  });
+}
+$("go").onclick=async()=>{
+  const f=$("cv").files[0],out=$("result");
+  if(!f||f.type!=="application/pdf"||f.size>4e6){out.textContent="Choose a PDF under 4 MB.";return}
+  $("go").disabled=true;out.textContent="Reading your resume…";
+  try{
+    const pdf=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(f)});
+    const {data,error}=await db.functions.invoke("analyze-resume",{body:{pdf,role:$("role").value}});
+    if(error){const d=await error.context?.json?.().catch(()=>null);out.textContent=d?.error||error.message}
+    else{save("report",data.text);showReport(data.text)}
+  }catch(e){out.textContent=e.message}
+  $("go").disabled=false;
+};
+
+TOPICS.forEach((t,i)=>{el("label",t,$("skills")).htmlFor="s"+i;const s=el("select","",$("skills"));s.id="s"+i;
+  ["New to me","I know a little","Comfortable"].forEach((o,v)=>el("option",o,s).value=v)});
+$("f4").onsubmit=e=>{e.preventDefault();
+  const order=TOPICS.map((t,i)=>({t,v:+$("s"+i).value})).sort((a,b)=>a.v-b.v);
+  const h=+$("hours").value;
+  const rows=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"].map((d,i)=>{const x=order[i];
+    return [d,x.t+": "+(x.v===0?"learn the basics":x.v===1?"practise questions":"timed revision")+" ("+(h*60-30)+" min), then 30 min of coding problems"]});
+  rows.push(["Sunday","Revise the week, take the quiz and do one mock interview ("+h+" hr)"]);
+  save("plan",rows);showPlan(rows);page("plan")};
+function showPlan(rows){const w=$("week");w.textContent="";
+  if(!rows){el("p","Fill in the skill check to get your time table.",w);return}
+  const t=el("table","",w);rows.forEach(r=>{const tr=el("tr","",t);r.forEach(c=>el("td",c,tr))})}
+
+const QUIZ=[
+["Programming basics","What does a function’s return statement do?",["Sends a value back to the caller","Restarts the program","Prints to the screen"],0],
+["Arrays and strings","Time to access an array element by index?",["O(n)","O(1)","O(log n)"],1],
+["Data structures","Which one is last in, first out?",["Queue","Stack","Linked list"],1],
+["Data structures","Binary search needs the data to be…",["sorted","unique","even in length"],0],
+["OOP","Hiding data inside a class is called…",["Inheritance","Recursion","Encapsulation"],2],
+["DBMS and SQL","Which clause filters rows?",["ORDER BY","WHERE","SELECT"],1]];
+QUIZ.forEach((q,i)=>{const f=el("fieldset","",$("qs"));el("p",(i+1)+". "+q[1],f);
+  q[2].forEach((o,j)=>{const l=el("label","",f),r=el("input","",l);r.type="radio";r.name="q"+i;r.value=j;r.required=true;l.append(o)})});
+$("f5").onsubmit=e=>{e.preventDefault();const weak=new Set();let n=0;
+  QUIZ.forEach((q,i)=>+document.querySelector("input[name=q"+i+"]:checked").value===q[3]?n++:weak.add(q[0]));
+  $("score").textContent="You got "+n+" of "+QUIZ.length+". "+(weak.size?"Revise: "+[...weak].join(", ")+".":"All correct.")};
+
+const INTERVIEW={
+"1. General":[["Tell me about yourself","Year and branch, your skills, one project, and the role you want. Keep it to one minute."],
+["Explain one of your projects","Problem, what you built, your own part, one difficulty and how you solved it."],
+["What is your weakness?","Name a real one and what you are doing to improve it."],
+["Why should we hire you?","Match two of your skills to the role, with proof."]],
+"2. C++ and programming":[["Pointer vs reference?","A pointer can be null and reassigned. A reference must be bound when created and cannot be rebound."],
+["Stack vs heap memory?","Stack memory is freed automatically at scope end. Heap memory lasts until released."],
+["Vector vs array?","A vector grows at run time. A built-in array has a fixed size."]],
+"3. Data structures":[["Stack vs queue?","Stack is last in, first out. Queue is first in, first out."],
+["How does a hash map work?","A hash of the key picks a bucket. Lookup is O(1) on average, O(n) in the worst case."],
+["When can you use binary search?","When the data is sorted. It takes O(log n)."]],
+"4. OOP, DBMS and OS":[["Four pillars of OOP?","Encapsulation, abstraction, inheritance, polymorphism."],
+["INNER JOIN vs LEFT JOIN?","Inner keeps matching rows only. Left keeps every row of the left table."],
+["Process vs thread?","Processes have separate memory. Threads of one process share it."]]};
+const CODE=[
+["Reverse a string","hello → olleh","Swap from both ends.","string rev(string s){\n  int i=0, j=(int)s.size()-1;\n  while(i<j) swap(s[i++], s[j--]);\n  return s;\n}"],
+["Two sum","[2,7,11,15], target 9 → indexes 0 and 1","Remember earlier numbers in a map.","vector<int> twoSum(vector<int>& a, int t){\n  unordered_map<int,int> seen;\n  for(int i=0;i<(int)a.size();i++){\n    if(seen.count(t-a[i])) return {seen[t-a[i]], i};\n    seen[a[i]]=i;\n  }\n  return {};\n}"],
+["Valid brackets","([]) → true, (] → false","Use a stack.","bool valid(string s){\n  stack<char> st;\n  for(char c:s){\n    if(c=='(') st.push(')');\n    else if(c=='[') st.push(']');\n    else if(c=='{') st.push('}');\n    else if(st.empty()||st.top()!=c) return false;\n    else st.pop();\n  }\n  return st.empty();\n}"],
+["Maximum subarray sum","[-2,1,-3,4,-1,2,1] → 6","Drop the running sum when a fresh start is better.","int maxSum(vector<int>& a){\n  int cur=a[0], best=a[0];\n  for(int i=1;i<(int)a.size();i++){\n    cur=max(a[i], cur+a[i]);\n    best=max(best, cur);\n  }\n  return best;\n}"]];
+const V=$("vids");
+for(const k in INTERVIEW){el("h3",k,V);INTERVIEW[k].forEach(([q,a])=>{const d=el("details","",V);el("summary",q,d);el("p",a,d)})}
+el("h3","5. Coding problems",V);
+CODE.forEach(([t,ex,hint,sol])=>{el("h3",t,V);el("p","Example: "+ex,V);el("textarea","",V).placeholder="Write your C++ code here";
+  [["Hint","p",hint],["Solution","pre",sol]].forEach(([n,tag,x])=>{const d=el("details","",V);el("summary",n,d);el(tag,x,d)})});
+
+if(!window.supabase||SUPABASE_KEY.startsWith("PASTE")){el("p","Setup needed: paste your publishable key in this file.",$("login"))}
+else{db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);db.auth.getSession().then(({data})=>{if(data.session)start(data.session.user)})}
+</script>
+<script src="upgrade.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>
